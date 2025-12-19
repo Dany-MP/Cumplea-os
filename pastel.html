@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Amor</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #fff5f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    /* CONFETI */
+    .confeti {
+        position: fixed;
+        top: -10px;
+        width: 8px;
+        height: 14px;
+        opacity: 0.8;
+        animation-name: caer;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    @keyframes caer {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+
+    .contenedor {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        max-width: 500px;
+        padding: 20px;
+    }
+
+    button {
+        padding: 14px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        background: #ff7aa2;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .pastel {
+        margin-top: 40px;
+        display: none;
+    }
+
+    .capa {
+        width: 220px;
+        height: 60px;
+        margin: 0 auto 8px;
+        border-radius: 12px;
+        opacity: 0;
+        animation: aparecer 0.8s forwards;
+    }
+
+    .capa1 { background: #ffc1d6; animation-delay: 0.2s; }
+    .capa2 { background: #ff9ebc; animation-delay: 0.8s; }
+    .capa3 { background: #ff7aa2; animation-delay: 1.4s; }
+
+    .vela {
+        width: 10px;
+        height: 40px;
+        background: #ffd166;
+        margin: 0 auto;
+        border-radius: 5px;
+        opacity: 0;
+        animation: aparecer 0.8s forwards 2s;
+    }
+
+    .flama {
+        width: 14px;
+        height: 14px;
+        background: orange;
+        border-radius: 50%;
+        margin: 4px auto;
+        animation: parpadear 1s infinite;
+    }
+
+    .mensaje {
+        margin-top: 25px;
+        font-size: 22px;
+        color: #444;
+        opacity: 0;
+        animation: aparecer 1s forwards 2.5s;
+    }
+
+    .versiculo {
+        margin-top: 25px;
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+        font-style: italic;
+        opacity: 0;
+        animation: aparecer 1.5s forwards 3.2s;
+    }
+
+    .versiculo span {
+        display: block;
+        margin-top: 8px;
+        font-weight: bold;
+        color: #888;
+        font-style: normal;
+    }
+
+    @keyframes aparecer {
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes parpadear {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <button onclick="mostrar()">Presiona aquí 🎂</button>
+
+    <div class="pastel" id="pastel">
+        <div class="flama"></div>
+        <div class="vela"></div>
+        <div class="capa capa1"></div>
+        <div class="capa capa2"></div>
+        <div class="capa capa3"></div>
+
+        <div class="mensaje">
+            💕 Feliz cumpleaños amor 💕<br>
+            Te amo 🤍
+        </div>
+
+        <div class="versiculo">
+            Ponme como un sello sobre tu corazón,<br>
+            como una marca sobre tu brazo;<br>
+            porque fuerte es como la muerte el amor;<br>
+            duros como el Seol los celos;<br>
+            sus brasas, brasas de fuego,<br>
+            fuerte llama.<br>
+            Las muchas aguas no podrán apagar el amor,<br>
+            ni lo ahogarán los ríos...
+            <span>Cantares 8:6-7</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const colores = ["#ff7aa2", "#ffc1d6", "#ffd166", "#a0e7e5", "#b4f8c8"];
+
+    function crearConfeti() {
+        const confeti = document.createElement("div");
+        confeti.classList.add("confeti");
+        confeti.style.left = Math.random() * 100 + "vw";
+        confeti.style.background = colores[Math.floor(Math.random() * colores.length)];
+        confeti.style.animationDuration = (3 + Math.random() * 4) + "s";
+        document.body.appendChild(confeti);
+
+        setTimeout(() => confeti.remove(), 7000);
+    }
+
+    setInterval(crearConfeti, 150);
+
+    function mostrar() {
+        document.getElementById("pastel").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
